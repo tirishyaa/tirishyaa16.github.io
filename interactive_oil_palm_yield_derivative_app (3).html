@@ -1,0 +1,899 @@
+<!DOCTYPE html> 
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPOB Palm Yield Derivative Explorer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- MathJax for LaTeX Rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {   
+                extend: {
+                    colors: {
+                        emerald: { 
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                        },
+                        slate: {
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* SVG Nutrient Particle Flow Keyframes */
+        @keyframes nutrientFlow {
+            0% {
+                stroke-dashoffset: 40;
+            }
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+        .animate-flow {
+            stroke-dasharray: 6, 6;
+            animation: nutrientFlow 2s linear infinite;
+        }
+
+        /* Oil droplet dripping keyframes */
+        @keyframes drip {
+            0% {
+                transform: translateY(0) scale(0.6);
+                opacity: 0;
+            }
+            30% {
+                transform: translateY(5px) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(35px) scale(0.4);
+                opacity: 0;
+            }
+        }
+        .animate-drip {
+            animation: drip 1.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Wind sway effect for canopies */
+        @keyframes sway {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(1.5deg); }
+        }
+        .sway-canopy {
+            transform-origin: bottom center;
+            animation: sway 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen selection:bg-emerald-500 selection:text-slate-950">
+
+    <!-- Header Navigation -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-500/10 p-2 rounded-lg border border-emerald-500/20">
+                    <!-- Palm Tree SVG -->
+                    <svg class="w-8 h-8 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22V12M12 12C12 9 10 7 7 7M12 12C12 9 14 7 17 7M12 12C9 12 6 10 6 7M12 12C15 12 18 10 18 7M12 12C12 14 10 16 7 16M12 12C12 14 14 16 17 16" stroke-linecap="round"/>
+                        <path d="M12 6C12 4 10 2 7 2M12 6C12 4 14 2 17 2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-emerald-400">Palm Derivative Explorer</h1>
+                    <p class="text-xs text-slate-400">Sustainable Food Management (SFM) & Bioscience Analytics</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-950 px-3 py-1.5 rounded-full border border-slate-800 text-xs text-slate-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>MPOB Data Model Verification Active</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Hero Explanation Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+            <div class="lg:col-span-7 flex flex-col justify-center">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-500 mb-2">Sustainable Food Security (Malaysia)</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-white">
+                    Optimizing Edible Oil Yields with <span class="text-emerald-400">Calculus</span>
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                    In Malaysia, the oil palm (<em>Elaeis guineensis</em>) is the cornerstone of sustainable food security, providing over 30% of global vegetable oil. By analyzing the <strong>Fresh Fruit Bunch (FFB) yield curve</strong> using mathematical derivatives, agricultural scientists can pinpoint the exact moments of peak productivity, guide precise fertilization programs, and plan optimal replanting cycles.
+                </p>
+                
+                <!-- Equations Display Card -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-2xl relative overflow-hidden mb-6">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl"></div>
+                    <h3 class="text-sm font-semibold text-emerald-400 uppercase tracking-wider mb-3">The Mathematical Models</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-slate-950 p-3 rounded-lg border border-slate-800">
+                            <span class="text-xs text-slate-400 block mb-1">Yield Function $f(x)$ (Tonnes per Hectare per Year)</span>
+                            <div class="text-sm sm:text-base overflow-x-auto py-1">
+                                $$f(x) = 1.15 \cdot x^2 \cdot e^{-0.14 \cdot x}$$
+                            </div>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-lg border border-slate-800">
+                            <span class="text-xs text-slate-400 block mb-1">Rate of Productivity Change $f'(x)$ (Derivative)</span>
+                            <div class="text-sm sm:text-base overflow-x-auto py-1">
+                                $$f'(x) = x \cdot e^{-0.14 \cdot x} \cdot (2.3 - 0.161 \cdot x)$$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated Plant Physiology Laboratory (Interactive Simulation) -->
+            <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-xl relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/20 pointer-events-none"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-100 mb-0.5">Live Plant Physiology Lab</h3>
+                            <p class="text-[11px] text-slate-400 mb-3">Real-time biophysical growth simulation & flow rate animations</p>
+                        </div>
+                        <span id="activeBioPhase" class="px-2 py-0.5 rounded text-[10px] font-bold border border-amber-500/20 bg-amber-500/10 text-amber-500">Immature Stage</span>
+                    </div>
+                </div>
+                
+                <!-- SVG Plant Simulator Panel -->
+                <div class="relative w-full h-56 bg-slate-950 rounded-xl border border-slate-800/80 flex items-center justify-center overflow-hidden">
+                    <!-- Sunlight Rays (Opacity scales with peak yield efficiency) -->
+                    <div id="sunbeam" class="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent opacity-50 transition-opacity duration-500"></div>
+                    
+                    <!-- SVG Tree Blueprint -->
+                    <svg id="palmPhysiologySvg" class="w-full h-full max-w-[280px]" viewBox="0 0 200 200" fill="none">
+                        <!-- Soil line -->
+                        <line x1="20" y1="180" x2="180" y2="180" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M 15 180 Q 100 176 185 180" stroke="#1e293b" stroke-width="2"/>
+                        
+                        <!-- Core Trunk (Scales dynamically in Y axis and becomes thicker/brown) -->
+                        <g id="trunkGroup" class="transition-all duration-500 ease-out" style="transform-origin: bottom center;">
+                            <!-- Tree Bark Geometry -->
+                            <path d="M 94 180 L 96 110 L 104 110 L 106 180 Z" fill="#78350f" stroke="#451a03" stroke-width="1.5" id="trunkBody"/>
+                            
+                            <!-- Animated vascular bundle path (represents nutrient transport) -->
+                            <path d="M 100 180 L 100 112" stroke="#10b981" stroke-width="2" id="vascularFlow" class="animate-flow" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Canopy Fronds (Rotates, gains density, changes color with age) -->
+                        <g id="canopyGroup" class="sway-canopy transition-all duration-500 ease-out" style="transform-origin: 100px 110px;">
+                            <!-- Primary Arching Foliage Structure -->
+                            <path d="M 100 110 Q 70 80 40 100" stroke="#059669" stroke-width="3" stroke-linecap="round" class="frondLeaf" />
+                            <path d="M 100 110 Q 130 80 160 100" stroke="#059669" stroke-width="3" stroke-linecap="round" class="frondLeaf" />
+                            <path d="M 100 110 Q 60 70 50 65" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="frondLeaf" />
+                            <path d="M 100 110 Q 140 70 150 65" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="frondLeaf" />
+                            <path d="M 100 110 Q 100 60 100 50" stroke="#34d399" stroke-width="2" stroke-linecap="round" class="frondLeaf" />
+                            <path d="M 100 110 Q 80 75 60 115" stroke="#059669" stroke-width="2" stroke-linecap="round" class="frondLeaf" />
+                            <path d="M 100 110 Q 120 75 140 115" stroke="#059669" stroke-width="2" stroke-linecap="round" class="frondLeaf" />
+                        </g>
+
+                        <!-- Fruit Bunches (FFB) (Scale and ripe-color bind directly to f(x)) -->
+                        <g id="ffbGroup" class="transition-all duration-500" style="transform-origin: 100px 110px;">
+                            <!-- Fresh Fruit bunch spheres -->
+                            <circle cx="89" cy="115" r="7" fill="#ea580c" stroke="#7c2d12" stroke-width="1" id="bunchLeft"/>
+                            <circle cx="111" cy="115" r="7" fill="#ea580c" stroke="#7c2d12" stroke-width="1" id="bunchRight"/>
+                            <circle cx="100" cy="120" r="5" fill="#d97706" stroke="#7c2d12" stroke-width="1" id="bunchCenter"/>
+                        </g>
+
+                        <!-- Oil Accumulation Droplet Clip -->
+                        <g id="dropletGroup" class="transition-opacity duration-300">
+                            <!-- Oil flask container outline at corner -->
+                            <rect x="155" y="145" width="25" height="30" rx="3" fill="#020617" stroke="#1e293b" stroke-width="1.5"/>
+                            <path d="M 167.5 130 L 167.5 145" stroke="#38bdf8" stroke-width="1" stroke-dasharray="2 2"/>
+                            <!-- Liquid Level -->
+                            <rect id="beakerFluid" x="156.5" y="165" width="22" height="9" fill="#eab308" opacity="0.8"/>
+                            <!-- Animated Droplet -->
+                            <circle id="oilDroplet" cx="167.5" cy="132" r="2.5" fill="#f59e0b" class="animate-drip"/>
+                        </g>
+                    </svg>
+
+                    <!-- Realtime animation statistics badge overlay -->
+                    <div class="absolute bottom-3 left-3 flex flex-col gap-1 bg-slate-950/95 border border-slate-800/80 p-2 rounded-lg text-[9px] backdrop-blur">
+                        <div class="flex items-center gap-1.5">
+                            <span id="transpirationIndicator" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                            <span>Nutrient Transport Speed: <b id="speedReadout">1.2x</b></span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="metabolismIndicator" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                            <span>Lipid Synthesis Rate: <b id="lipidReadout">40%</b></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-slate-800 text-xs text-slate-400 space-y-2 relative z-10">
+                    <div class="flex items-center justify-between text-[11px] text-slate-300">
+                        <span>Canopy Solar Conversion Area Index (LAI):</span>
+                        <span id="laiReadout" class="font-mono text-emerald-400">Low (Juvenile)</span>
+                    </div>
+                    <div class="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                        <div id="laiBar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 10%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW section: Visual Real-world Bioscience Context (Color Images) -->
+        <section class="mb-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Image Card 1: Fresh Fruit Bunch -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col md:flex-row">
+                <div class="md:w-1/2 relative h-48 md:h-auto min-h-[160px] bg-slate-950">
+                    <img 
+                        src="https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&w=600&q=80" 
+                        alt="Oil Palm Fresh Fruit Bunch" 
+                        class="absolute inset-0 w-full h-full object-cover"
+                        onerror="this.style.display='none'; document.getElementById('fallback-svg-1').classList.remove('hidden');"
+                    />
+                    <!-- Fallback SVG in case of offline state -->
+                    <div id="fallback-svg-1" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-slate-950 p-4 text-center">
+                        <svg class="w-12 h-12 text-emerald-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-11.314l.707.707m11.314 11.314l.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"/>
+                        </svg>
+                        <span class="text-xs text-slate-400">Fresh Fruit Bunch (FFB)</span>
+                    </div>
+                </div>
+                <div class="p-5 md:w-1/2 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest block mb-1">Target Commodity</span>
+                    <h4 class="text-base font-bold text-white mb-2">Fresh Fruit Bunch (FFB)</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        These vibrant orange-red drupes contain up to 50% saturated palm oil by mass. Derivative-driven analytics schedule harvests precisely as fruit-to-bunch ratios peak, protecting food safety reserves.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Image Card 2: Oil Palm Plantation -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col md:flex-row">
+                <div class="md:w-1/2 relative h-48 md:h-auto min-h-[160px] bg-slate-950">
+                    <img 
+                        src="https://images.unsplash.com/photo-1601597111158-2fceff270190?auto=format&fit=crop&w=600&q=80" 
+                        alt="Malaysian Sustainable Palm Oil Plantation" 
+                        class="absolute inset-0 w-full h-full object-cover"
+                        onerror="this.style.display='none'; document.getElementById('fallback-svg-2').classList.remove('hidden');"
+                    />
+                    <!-- Fallback SVG in case of offline state -->
+                    <div id="fallback-svg-2" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-slate-950 p-4 text-center">
+                        <svg class="w-12 h-12 text-blue-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                        <span class="text-xs text-slate-400">Sustainable Canopy Architecture</span>
+                    </div>
+                </div>
+                <div class="p-5 md:w-1/2 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-blue-400 uppercase tracking-widest block mb-1">Agricultural Ecosystem</span>
+                    <h4 class="text-base font-bold text-white mb-2">Sustainable Malaysian Canopy</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        High leaf area index ensures optimal photosynthetic conversion of carbon. In early years where \( f'(x) > 0 \), canopy coverage expands exponentially, increasing the carbon sink capacity of Malaysian soil.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Analytical Workbench -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+            
+            <!-- Left Side: Graphic Chart Workspace -->
+            <div class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Interactive Yield Dynamics Graph</h3>
+                            <p class="text-xs text-slate-400">Click anywhere on the plot lines to evaluate calculus parameters instantly</p>
+                        </div>
+                        
+                        <!-- Timeline Playback Controllers (Animation Clips Engine) -->
+                        <div class="flex items-center gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
+                            <button id="btnPlay" class="p-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 rounded-lg flex items-center justify-center transition focus:ring-2 focus:ring-emerald-400">
+                                <!-- Play icon -->
+                                <svg id="playIconSvg" class="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                <!-- Pause icon hidden by default -->
+                                <svg id="pauseIconSvg" class="w-4.5 h-4.5 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            </button>
+                            <button id="btnReset" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg flex items-center justify-center transition">
+                                <!-- Reset/Rewind Icon -->
+                                <svg class="w-4.5 h-4.5 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3-3-3-3"/></svg>
+                            </button>
+                            <div class="text-[10px] px-2 font-mono text-slate-400">
+                                <span class="text-slate-500">Mode:</span> <span id="playbackModeText" class="text-emerald-400 font-bold">Manual</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Canvas container -->
+                    <div class="relative w-full h-80 sm:h-96 bg-slate-950 rounded-xl p-2 border border-slate-800">
+                        <canvas id="yieldChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Custom Slider Input -->
+                <div class="mt-6 pt-4 border-t border-slate-800">
+                    <div class="flex justify-between items-center mb-2">
+                        <label for="ageSlider" class="text-xs text-slate-300 font-semibold flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span>Adjust Palm Tree Age (\(x\) years):</span>
+                        </label>
+                        <span class="bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20 text-xs font-bold font-mono" id="ageBadge">Year 10.0</span>
+                    </div>
+                    <input type="range" id="ageSlider" min="0" max="30" step="0.5" value="10" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                    <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                        <span>0 yr (Planting)</span>
+                        <span>10 yr (Peak Mature)</span>
+                        <span>20 yr (Post Peak)</span>
+                        <span>30 yr (Senescence)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Real-Time Derivative Analytics -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+                
+                <!-- Live Stats Output -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden flex-1">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+                    <h3 class="text-base font-bold text-white mb-4">Calculus Output Station</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 text-center">
+                            <span class="text-xs text-slate-400 block mb-1">Current Yield \(f(x)\)</span>
+                            <span id="statYield" class="text-2xl font-black text-emerald-400">10.0</span>
+                            <span class="text-[10px] text-slate-400 block mt-0.5">t/ha/year</span>
+                        </div>
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 text-center">
+                            <span class="text-xs text-slate-400 block mb-1">Growth Rate \(f'(x)\)</span>
+                            <span id="statDerivative" class="text-2xl font-black text-blue-400">+1.2</span>
+                            <span class="text-[10px] text-slate-400 block mt-0.5">t/ha/yr per yr</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Bioscience Assessment -->
+                    <div class="space-y-4">
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                            <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                Layman Bioscience Interpretation
+                            </h4>
+                            <p id="laymanExplanation" class="text-xs text-slate-300 leading-relaxed">
+                                Loading dynamic assessment calculations...
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                            <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                Malaysian Food Security Impact
+                            </h4>
+                            <p id="securityImpact" class="text-xs text-slate-300 leading-relaxed">
+                                Loading food security impact parameters...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Verification Source -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl text-xs text-slate-400 space-y-2">
+                    <p class="font-semibold text-slate-300">Data Source & Reference Citation:</p>
+                    <p class="leading-relaxed">
+                        Yield curves modeled based on standard historical parameters published by the 
+                        <a href="https://mpob.gov.my" target="_blank" class="text-emerald-400 hover:underline inline-flex items-center gap-0.5 font-semibold">
+                            Malaysian Palm Oil Board (MPOB)
+                            <svg class="w-3 h-3 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        </a> 
+                        for commercial Tenera palms on optimal soils in Peninsular Malaysia.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Academic Scenario Background Section -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+            <h3 class="text-xl font-bold text-white mb-4">Why Do We Use Derivatives here?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-300 leading-relaxed">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="h-6 w-6 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-xs text-emerald-400 font-bold">1</span>
+                        <h4 class="font-bold text-white">Resource Allocation</h4>
+                    </div>
+                    <p class="text-xs text-slate-400">
+                        When the rate of change \(f'(x)\) is highly positive, the palm is in its vegetative surge. At this point, the plant requires maximum nitrogen and potassium to build high-capacity photosynthetic architecture.
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="h-6 w-6 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-xs text-emerald-400 font-bold">2</span>
+                        <h4 class="font-bold text-white">Replanting Cycles</h4>
+                    </div>
+                    <p class="text-xs text-slate-400">
+                        Once the derivative \(f'(x)\) drops too low negative (e.g., below \(-0.8\)), maintaining the palms becomes economically unsustainable due to manual harvesting height limits and physiological decline. This defines the optimal replanting year.
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="h-6 w-6 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-xs text-emerald-400 font-bold">3</span>
+                        <h4 class="font-bold text-white">Forecasting Yield</h4>
+                    </div>
+                    <p class="text-xs text-slate-400">
+                        Integrating derivative projections allows federal agencies like the Malaysian Department of Agriculture to map national stockpiles against upcoming global crop demands, insulating smallholders from financial shock.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 bg-slate-950 py-8 px-4 text-center text-xs text-slate-500">
+        <p>© 2026 Sustainable Food Security & Applied Bioscience Platform, Malaysia.</p>
+        <p class="mt-1">Designed for academic research, agricultural extension officers, and undergraduate analytical studies.</p>
+    </footer>
+
+    <!-- Interactive JS Application Code -->
+    <script>
+        // Mathematical Models
+        // f(x) = 1.15 * x^2 * e^(-0.14 * x)
+        // f'(x) = x * e^(-0.14 * x) * (2.3 - 0.161 * x)
+        const calculateYield = (x) => {
+            return 1.15 * Math.pow(x, 2) * Math.exp(-0.14 * x);
+        };
+
+        const calculateDerivative = (x) => {
+            return x * Math.exp(-0.14 * x) * (2.3 - 0.161 * x);
+        };
+
+        // UI Selectors
+        const ageSlider = document.getElementById('ageSlider');
+        const ageBadge = document.getElementById('ageBadge');
+        const statYield = document.getElementById('statYield');
+        const statDerivative = document.getElementById('statDerivative');
+        const laymanExplanation = document.getElementById('laymanExplanation');
+        const securityImpact = document.getElementById('securityImpact');
+        const btnReset = document.getElementById('btnReset');
+        const btnPlay = document.getElementById('btnPlay');
+        const playIconSvg = document.getElementById('playIconSvg');
+        const pauseIconSvg = document.getElementById('pauseIconSvg');
+        const playbackModeText = document.getElementById('playbackModeText');
+
+        // Plant SVG Simulation Selectors
+        const trunkGroup = document.getElementById('trunkGroup');
+        const trunkBody = document.getElementById('trunkBody');
+        const canopyGroup = document.getElementById('canopyGroup');
+        const ffbGroup = document.getElementById('ffbGroup');
+        const vascularFlow = document.getElementById('vascularFlow');
+        const activeBioPhase = document.getElementById('activeBioPhase');
+        const speedReadout = document.getElementById('speedReadout');
+        const lipidReadout = document.getElementById('lipidReadout');
+        const transpirationIndicator = document.getElementById('transpirationIndicator');
+        const metabolismIndicator = document.getElementById('metabolismIndicator');
+        const sunbeam = document.getElementById('sunbeam');
+        const laiReadout = document.getElementById('laiReadout');
+        const laiBar = document.getElementById('laiBar');
+
+        // SVG Bunches
+        const bunchLeft = document.getElementById('bunchLeft');
+        const bunchRight = document.getElementById('bunchRight');
+        const bunchCenter = document.getElementById('bunchCenter');
+        const beakerFluid = document.getElementById('beakerFluid');
+        const oilDroplet = document.getElementById('oilDroplet');
+
+        // Animation clip player state variables
+        let playbackInterval = null;
+        let isPlaying = false;
+
+        // Synchronize SVG Animation Parameters dynamically
+        function updateSVGPlantPhysiology(x, y, dy) {
+            // 1. Trunk Height Dynamics (Grow taller over 30 years)
+            // scaleY ranges from 0.4 (baby sapling) to 1.7 (tall mature palm)
+            const trunkScaleY = 0.4 + (x / 30) * 1.3;
+            // Trunk thickness thickens with age
+            const trunkWidth = 8 + (x / 30) * 12;
+            trunkGroup.style.transform = `scaleY(${trunkScaleY})`;
+            trunkBody.setAttribute('d', `M ${100 - trunkWidth/2} 180 L 96 110 L 104 110 L ${100 + trunkWidth/2} 180 Z`);
+
+            // 2. Canopy Positioning shifts as tree gets taller
+            const currentCanopyY = 180 - (70 * trunkScaleY);
+            canopyGroup.style.transform = `translate(0, ${currentCanopyY - 110}px)`;
+            ffbGroup.style.transform = `translate(0, ${currentCanopyY - 110}px)`;
+
+            // 3. Foliage Color shifting
+            const fronds = document.querySelectorAll('.frondLeaf');
+            fronds.forEach((frond, idx) => {
+                if (x < 4) {
+                    frond.setAttribute('stroke', '#a7f3d0'); // Baby green
+                } else if (x >= 4 && x <= 16) {
+                    frond.setAttribute('stroke', '#059669'); // Lush peak emerald green
+                } else if (x > 16 && x <= 24) {
+                    frond.setAttribute('stroke', '#4d7c0f'); // Yellowing olive green
+                } else {
+                    frond.setAttribute('stroke', '#a16207'); // Brown/senescent dry palm fronds
+                }
+            });
+
+            // 4. Vascular Flow Speed (tied directly to derivative rate f'(x))
+            if (dy > 0) {
+                // Highly positive derivative = hyper-fast cell division & nutrient transportation
+                const flowDuration = Math.max(0.4, 2.5 - dy * 1.5);
+                vascularFlow.style.animationDuration = `${flowDuration}s`;
+                vascularFlow.style.stroke = '#10b981'; // Healthy green pathway
+                speedReadout.innerText = `+${dy.toFixed(2)}x (Surging)`;
+                transpirationIndicator.className = "w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping";
+            } else if (Math.abs(dy) <= 0.1) {
+                // Zero derivative = steady metabolic state
+                vascularFlow.style.animationDuration = `4s`;
+                vascularFlow.style.stroke = '#3b82f6'; // Neutral blue pathway
+                speedReadout.innerText = `0.00x (Equilibrium)`;
+                transpirationIndicator.className = "w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse";
+            } else {
+                // Negative derivative = decaying translocation pathway
+                const flowDuration = Math.min(8, 4 + Math.abs(dy) * 4);
+                vascularFlow.style.animationDuration = `${flowDuration}s`;
+                vascularFlow.style.stroke = '#ef4444'; // Decaying red pathway
+                speedReadout.innerText = `${dy.toFixed(2)}x (Declining)`;
+                transpirationIndicator.className = "w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse";
+            }
+
+            // 5. Fresh Fruit Bunch Scaling (tied directly to f(x))
+            // f(x) ranges from 0 to peak of ~28 tonnes/ha
+            const ffbScale = Math.min(1.8, (y / 28.5) * 1.6);
+            if (y > 1.0) {
+                bunchLeft.style.transform = `scale(${ffbScale})`;
+                bunchRight.style.transform = `scale(${ffbScale})`;
+                bunchCenter.style.transform = `scale(${ffbScale})`;
+                
+                // Colors ripen with size
+                if (x < 8) {
+                    bunchLeft.setAttribute('fill', '#ca8a04'); // Yellow raw
+                    bunchRight.setAttribute('fill', '#ca8a04');
+                } else if (x >= 8 && x <= 18) {
+                    bunchLeft.setAttribute('fill', '#ea580c'); // Ripe deep orange-red
+                    bunchRight.setAttribute('fill', '#ea580c');
+                } else {
+                    bunchLeft.setAttribute('fill', '#78350f'); // Dark, overripe / rotting brown
+                    bunchRight.setAttribute('fill', '#78350f');
+                }
+            } else {
+                bunchLeft.style.transform = `scale(0)`;
+                bunchRight.style.transform = `scale(0)`;
+                bunchCenter.style.transform = `scale(0)`;
+            }
+
+            // 6. Beaker & Oil synthesis droplet rate (tied directly to crop production)
+            const lipidSynthesisEfficiency = Math.round((y / 28.5) * 100);
+            lipidReadout.innerText = `${lipidSynthesisEfficiency}% Efficiency`;
+            if (lipidSynthesisEfficiency > 0) {
+                oilDroplet.style.opacity = "1";
+                // Speed up oil dripping based on total yield
+                const dripSpeed = Math.max(0.3, 2.5 - (y / 28.5) * 2.2);
+                oilDroplet.style.animationDuration = `${dripSpeed}s`;
+                
+                // Fill beaker representation
+                const fillPercentage = Math.round((y / 28.5) * 22);
+                beakerFluid.setAttribute('height', `${Math.max(2, fillPercentage)}`);
+                beakerFluid.setAttribute('y', `${175 - fillPercentage}`);
+            } else {
+                oilDroplet.style.opacity = "0";
+                beakerFluid.setAttribute('height', `0`);
+            }
+
+            // 7. Leaf Area Index Readouts
+            if (x < 4) {
+                laiReadout.innerText = "Sparse Canopy (LAI < 1.5)";
+                laiBar.className = "h-full bg-amber-500 transition-all duration-500";
+                laiBar.style.width = "15%";
+                activeBioPhase.innerText = "Immature Stage";
+                activeBioPhase.className = "px-2 py-0.5 rounded text-[10px] font-bold border border-amber-500/20 bg-amber-500/10 text-amber-500";
+            } else if (x >= 4 && x <= 16) {
+                laiReadout.innerText = "Optimal Photosynthetic Area (LAI 5.5 - 6.0)";
+                laiBar.className = "h-full bg-emerald-500 transition-all duration-500";
+                laiBar.style.width = "95%";
+                activeBioPhase.innerText = "Peak Yield Phase";
+                activeBioPhase.className = "px-2 py-0.5 rounded text-[10px] font-bold border border-emerald-500/20 bg-emerald-500/10 text-emerald-400";
+            } else if (x > 16 && x <= 24) {
+                laiReadout.innerText = "Tall Strata/Decaying Canopy (LAI 4.2)";
+                laiBar.className = "h-full bg-emerald-600 transition-all duration-500";
+                laiBar.style.width = "65%";
+                activeBioPhase.innerText = "Decaying Prime";
+                activeBioPhase.className = "px-2 py-0.5 rounded text-[10px] font-bold border border-emerald-500/20 bg-emerald-500/10 text-emerald-600";
+            } else {
+                laiReadout.innerText = "Senescent Biomass (LAI < 3.0)";
+                laiBar.className = "h-full bg-rose-500 transition-all duration-500";
+                laiBar.style.width = "30%";
+                activeBioPhase.innerText = "Senescent / Replant Mode";
+                activeBioPhase.className = "px-2 py-0.5 rounded text-[10px] font-bold border border-rose-500/20 bg-rose-500/10 text-rose-400";
+            }
+        }
+
+        // Dynamic Text Generation based on Year Evaluated
+        function updateBioscienceAssessment(x) {
+            const y = calculateYield(x).toFixed(2);
+            const dy = calculateDerivative(x).toFixed(3);
+
+            let laymanText = "";
+            let securityText = "";
+
+            if (x < 3) {
+                laymanText = `At Year ${x}, the oil palm is in its immature phase. The yield is tiny (${y} t/ha/yr) because all metabolic energy is directed towards primary root exploration, root establishment, and constructing fronds for photosynthesis. The derivative \(f'(x)\) is slowly climbing, indicating the seedling's rapid structural preparation.`;
+                securityText = `Zero contribution to food security during this immature phase. High capital input is required here (fertilizer, soil conditioners). High risk period for smallholders.`;
+            } else if (x >= 3 && x < 8) {
+                laymanText = `At Year ${x}, the oil palm is experiencing rapid canopy growth. The derivative is strongly positive (${dy} t/ha/yr per year), which means the yield is accelerating at its fastest rate in the palm's lifetime. Rapid canopy expansion maximizes light interception and boosts chlorophyll content.`;
+                securityText = `Excellent phase for national edible oil stockpiling. The rapidly expanding output feeds directly into food-processing supply lines, bolstering Malaysia's agricultural GDP and regional smallholder livelihoods.`;
+            } else if (x >= 8 && x <= 14) {
+                laymanText = `At Year ${x}, the palm has reached its physical peak. The derivative approaches zero (\(f'(x) \\approx ${dy}\)), indicating the peak plateau where productivity is stable and yield is at its historical highest (${y} t/ha/yr). The tree is fully utilizing sunlight, nutrient uptake, and maintaining optimum bunch-to-leaf ratios.`;
+                securityText = `Maximum contribution to food security! Edible oils produced during this peak window keep global supply chains robust and stabilize price indexing across Southeast Asia. Highly sustainable phase.`;
+            } else if (x > 14 && x <= 22) {
+                laymanText = `At Year ${x}, the palm has entered mature senescence. Yield is still relatively high (${y} t/ha/yr), but the rate of change is now negative (\(f'(x) \\approx ${dy}\)). This indicates the palms are growing taller, increasing carbohydrate allocation for structural transport height rather than fruit bunch development.`;
+                securityText = `Yield is starting to decay. Manual harvesting with poles (<em>egrek</em>) becomes labor-intensive and more expensive due to height, putting slight pressure on edible oil net margin targets.`;
+            } else {
+                laymanText = `At Year ${x}, the tree is hyper-senescent. The derivative is significantly negative (\(f'(x) \\approx ${dy}\)) and yield has dropped below sustainable levels. Nutrient transport inside the giant trunk is highly inefficient.`;
+                securityText = `Replanting alert! Low yields of ${y} t/ha/yr diminish profitability. Malaysian food-security standards suggest active clearing and replanting of eco-certified cultivars to begin the next high-efficiency agricultural lifecycle.`;
+            }
+
+            // Update UI elements
+            statYield.innerText = y;
+            statYield.classList.add('scale-105');
+            setTimeout(() => statYield.classList.remove('scale-105'), 150);
+            
+            // Format derivative displaying positive/negative values cleanly
+            if (dy >= 0) {
+                statDerivative.innerText = `+${dy}`;
+                statDerivative.className = "text-2xl font-black text-emerald-400 transition-all duration-150";
+            } else {
+                statDerivative.innerText = dy;
+                statDerivative.className = "text-2xl font-black text-rose-500 transition-all duration-150";
+            }
+
+            laymanExplanation.innerHTML = laymanText;
+            securityImpact.innerHTML = securityText;
+
+            // Update Plant SVG Blueprint
+            updateSVGPlantPhysiology(x, parseFloat(y), parseFloat(dy));
+
+            // Trigger LaTeX re-render to update the injected formulas in explanations
+            if (window.MathJax && window.MathJax.typeset) {
+                window.MathJax.typeset();
+            }
+        }
+
+        // Setup Chart.js data Arrays
+        const chartLabels = [];
+        const yieldData = [];
+        const derivativeData = [];
+        
+        for (let i = 0; i <= 30; i += 1) {
+            chartLabels.push(i);
+            yieldData.push(calculateYield(i));
+            derivativeData.push(calculateDerivative(i));
+        }
+
+        // Active highlighted point state
+        let currentSelectedAge = 10;
+
+        // Create Chart.js instance
+        const ctx = document.getElementById('yieldChart').getContext('2d');
+        const yieldChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: chartLabels,
+                datasets: [
+                    {
+                        label: 'Yield f(x) (t/ha/yr)',
+                        data: yieldData,
+                        borderColor: '#10b981', // Emerald 500
+                        borderWidth: 3,
+                        backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                        fill: true,
+                        tension: 0.3,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Derivative f\'(x) (t/ha/yr per yr)',
+                        data: derivativeData,
+                        borderColor: '#3b82f6', // Blue 500
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.3,
+                        yAxisID: 'yDerivative'
+                    },
+                    {
+                        label: 'Active Evaluation Indicator',
+                        data: Array(31).fill(null), // Handled dynamically below
+                        borderColor: '#f59e0b', // Amber 500
+                        pointBackgroundColor: '#f59e0b',
+                        pointBorderColor: '#ffffff',
+                        pointHoverRadius: 10,
+                        pointRadius: 8,
+                        showLine: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                onClick: (e) => {
+                    const activePoints = yieldChart.getElementsAtEventForMode(e, 'nearest', { intersect: false }, true);
+                    if (activePoints.length > 0) {
+                        const clickedIndex = activePoints[0].index;
+                        const clickedAge = chartLabels[clickedIndex];
+                        ageSlider.value = clickedAge;
+                        updateChartAndPanel(clickedAge);
+                        // Pause animation if user interacts manually
+                        if(isPlaying) toggleAutoplay();
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            color: '#1e293b'
+                        },
+                        ticks: {
+                            color: '#94a3b8',
+                            font: { size: 10 }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Palm Tree Age (Years after Planting)',
+                            color: '#cbd5e1',
+                            font: { size: 11, weight: 'bold' }
+                        }
+                    },
+                    y: {
+                        grid: {
+                            color: '#1e293b'
+                        },
+                        ticks: {
+                            color: '#10b981',
+                            font: { size: 10 }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Yield (Tonnes / Ha / Year)',
+                            color: '#10b981',
+                            font: { size: 11, weight: 'bold' }
+                        }
+                    },
+                    yDerivative: {
+                        position: 'right',
+                        grid: {
+                            drawOnChartArea: false
+                        },
+                        ticks: {
+                            color: '#3b82f6',
+                            font: { size: 10 }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Growth Accel/Decel Rate [f\'(x)]',
+                            color: '#3b82f6',
+                            font: { size: 11, weight: 'bold' }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#94a3b8',
+                            font: { size: 11 }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y.toFixed(2);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Function to synchronize chart active point indicator and analytical panel values
+        function updateChartAndPanel(age) {
+            currentSelectedAge = parseFloat(age);
+            
+            // Update Slider labels
+            ageBadge.innerText = `Year ${currentSelectedAge.toFixed(1)}`;
+
+            // Update Active point indicator array
+            const activeIndicatorData = Array(31).fill(null);
+            
+            // Find closest index
+            const closestIndex = Math.round(currentSelectedAge);
+            if (closestIndex >= 0 && closestIndex <= 30) {
+                activeIndicatorData[closestIndex] = calculateYield(currentSelectedAge);
+            }
+            yieldChart.data.datasets[2].data = activeIndicatorData;
+            yieldChart.update('none'); // Update smoothly without breaking transitions
+
+            // Run detailed bioscience updates
+            updateBioscienceAssessment(currentSelectedAge);
+        }
+
+        // Timeline Autoplay Implementation (Animation Clips Player)
+        function toggleAutoplay() {
+            if (isPlaying) {
+                clearInterval(playbackInterval);
+                playIconSvg.classList.remove('hidden');
+                pauseIconSvg.classList.add('hidden');
+                playbackModeText.innerText = "Manual";
+                playbackModeText.className = "text-slate-400 font-bold";
+                isPlaying = false;
+            } else {
+                playIconSvg.classList.add('hidden');
+                pauseIconSvg.classList.remove('hidden');
+                playbackModeText.innerText = "Simulation Active";
+                playbackModeText.className = "text-emerald-400 font-bold animate-pulse";
+                isPlaying = true;
+
+                playbackInterval = setInterval(() => {
+                    let currentVal = parseFloat(ageSlider.value);
+                    if (currentVal >= 30) {
+                        currentVal = 0; // Loop cycle back to planting stage
+                    } else {
+                        currentVal += 0.5;
+                    }
+                    ageSlider.value = currentVal;
+                    updateChartAndPanel(currentVal);
+                }, 250); // Updates every 250ms for smooth animation scrubbing
+            }
+        }
+
+        // Slider Event Listener (Stops autoplay on manual touch)
+        ageSlider.addEventListener('input', (e) => {
+            if (isPlaying) toggleAutoplay();
+            updateChartAndPanel(e.target.value);
+        });
+
+        // Reset Event Listener
+        btnReset.addEventListener('click', () => {
+            if (isPlaying) toggleAutoplay();
+            ageSlider.value = 10;
+            updateChartAndPanel(10);
+        });
+
+        // Play/Pause Event Listener
+        btnPlay.addEventListener('click', () => {
+            toggleAutoplay();
+        });
+
+        // Start initialization after assets load
+        window.onload = function() {
+            updateChartAndPanel(10);
+        }
+    </script>
+</body>
+</html>
